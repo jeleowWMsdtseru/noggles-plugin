@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "noggles": { "type": "http", "url": "https://www.noggles.online/api/mcp" }
+  }
+}
