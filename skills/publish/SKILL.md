@@ -1,21 +1,18 @@
 ---
 name: publish
-description: Upload a finished browser game to Noggles for its maker to check and send in. Use when somebody asks to publish, upload or send their game to Noggles or noggles.online, or asks what became of a game they sent.
+description: Get a finished browser game ready for the Noggles store, for its maker to upload and send in. Use when somebody asks to publish, upload or send their game to Noggles or noggles.online.
 ---
 
-# Bring a game to Noggles
+# Get a game ready for Noggles
 
-You upload it. The person checks it and sends it in; you can't, and you never answer the questions about age, privacy and rights for them.
+You get everything ready. The person uploads it on the website and sends it in themselves. Never answer the questions about age, privacy and rights for them.
 
-Who may: anybody with a Noggles account, for a game with Nouns characters in it (`"Nouns remix"` in its `genre`, free for players, up to 25 MB, one waiting at a time). For any other game they need an invitation or a slot. Without one, the game stays on its own https address, and the tool `prepare_listing` makes a link to the form for it.
+Who may: anybody with a Noggles account, for a game with Nouns characters in it (`"Nouns remix"` in its `genre`, free for players, up to 25 MB, one waiting at a time). For any other game they need an invitation or a slot.
 
-The script is `${CLAUDE_PLUGIN_ROOT}/scripts/publish.mjs` (Node 18 or newer, nothing to install).
+1. **Build it.** A folder with `index.html` at the top and everything the game needs inside: a hosted game can't load from other sites. Frames don't work there, and `localStorage` is closed.
+2. **Look through the folder.** No keys, no private files, no source maps.
+3. **Describe it** in a `game.json`: name, a tagline, a description, genre, and what it was made with. Look it over with the tool `check_game` and change what it says. Leave out price and age: only the maker says those.
+4. **Make a cover:** PNG, JPG or WebP, up to 200 KB, best 1200 × 630.
+5. **Hand it over.** Make a normal .zip of the folder. Tell them where the zip and the cover are, and give them the words to copy. They open https://www.noggles.online/publish, sign in, upload the zip, try the game there, answer the questions and send it in. A person at Noggles plays it before it goes into the store.
 
-1. **Build it.** A folder with `index.html` at the top and everything the game needs inside.
-2. **Describe it** in a `game.json`, and look it over with the tool `check_game`. A cover picture: PNG, JPG or WebP, up to 200 KB, best 1200 × 630. Leave out price and age: only the maker says those.
-3. **Connect:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/publish.mjs" connect claude-code`. Show the person the link and the code. They sign in and press Allow. It waits for 90 seconds; run it again if they need longer.
-4. **Upload:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/publish.mjs" upload <folder> --game game.json --cover cover.jpg`. For a new version of a game they have already, add `--for its-short-name`.
-5. **Read the scan.** Change what can't be in the store. For what a person will look at, tell the maker why it is there.
-6. **Give them the link it prints.** Only they can open it. An upload that nobody sends in is deleted after 3 days.
-
-`status` says what became of their games. `disconnect` ends it, and so does their page https://www.noggles.online/publish. Never print or copy the key: the script keeps it in their home folder. More, with every limit: https://www.noggles.online/agents.md
+A game that stays on its own https address can be listed too: `prepare_listing` makes a link to the form with the words filled in.

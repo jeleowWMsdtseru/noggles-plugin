@@ -1,10 +1,21 @@
 {
   "name": "noggles",
+  "version": "1.0.1",
   "displayName": "Noggles",
   "description": "Make a browser game with the 60 Nouns, free 3D characters (CC0), and bring it to the Noggles store.",
-  "author": { "name": "Noggles", "url": "https://www.noggles.online" },
+  "author": {
+    "name": "Noggles",
+    "url": "https://www.noggles.online"
+  },
   "homepage": "https://www.noggles.online/agents",
   "license": "MIT",
   "privacyPolicyUrl": "https://www.noggles.online/privacy",
-  "keywords": ["games", "3d", "cc0", "nouns", "glb", "three.js"]
+  "keywords": [
+    "games",
+    "3d",
+    "cc0",
+    "nouns",
+    "glb",
+    "three.js"
+  ]
 }
